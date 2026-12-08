@@ -243,6 +243,8 @@ function setGameEndLose() {
     share_button.classList.remove('hidden')
     // Show countdown timer
     countdown.classList.remove('hidden')
+    // Make card black and white
+    game_result_img.style.filter = "grayscale(1)"
 }
 
 // Function draws gameboard
