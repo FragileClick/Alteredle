@@ -198,13 +198,26 @@ function checkGameEndState() {
         return 'win'
     }
     // If player ran out of guess attempts, the game is over. Lose.
-    if (GAME.guesses.length >= GAME.guessTotal) {
+    else if (GAME.guesses.length >= GAME.guessTotal) {
         // Redraw text
         setLanguage()
         // Show result
         setGameEndLose()
 
         return 'lose'
+    }
+    // If game is not finished, show gameboard
+    else {
+        // Reveal result success
+        game_result.classList.add('hidden')
+        // Hide search input
+        game_search_input.classList.remove('hidden')
+        // Hide hint
+        player_hint.classList.remove('hidden')
+        // Reveal share button
+        share_button.classList.add('hidden')
+        // Show countdown timer
+        countdown.classList.add('hidden')
     }
 }
 
@@ -243,6 +256,8 @@ function setGameEndLose() {
     share_button.classList.remove('hidden')
     // Show countdown timer
     countdown.classList.remove('hidden')
+    // Make card black and white
+    game_result_img.style.filter = "grayscale(1)"
 }
 
 // Function draws gameboard
@@ -388,6 +403,7 @@ async function drawGameBoard(animation=false) {
             tile_guess.share_emoji_string+="🟩"
         }
         else if (card.type_en.split(' ').some(element => TARGET_CARD.type_en.split(' ').includes(element))){
+            tile_type.classList.add('neither')
             tile_guess.share_emoji_string+="🟨"
         }
         else if (card.type_en != TARGET_CARD.type_en && card.subtype_en != TARGET_CARD.subtype_en) {
