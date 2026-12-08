@@ -388,6 +388,7 @@ async function drawGameBoard(animation=false) {
             tile_guess.share_emoji_string+="🟩"
         }
         else if (card.type_en.split(' ').some(element => TARGET_CARD.type_en.split(' ').includes(element))){
+            tile_type.classList.add('neither')
             tile_guess.share_emoji_string+="🟨"
         }
         else if (card.type_en != TARGET_CARD.type_en && card.subtype_en != TARGET_CARD.subtype_en) {
