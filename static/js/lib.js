@@ -198,13 +198,26 @@ function checkGameEndState() {
         return 'win'
     }
     // If player ran out of guess attempts, the game is over. Lose.
-    if (GAME.guesses.length >= GAME.guessTotal) {
+    else if (GAME.guesses.length >= GAME.guessTotal) {
         // Redraw text
         setLanguage()
         // Show result
         setGameEndLose()
 
         return 'lose'
+    }
+    // If game is not finished, show gameboard
+    else {
+        // Reveal result success
+        game_result.classList.add('hidden')
+        // Hide search input
+        game_search_input.classList.remove('hidden')
+        // Hide hint
+        player_hint.classList.remove('hidden')
+        // Reveal share button
+        share_button.classList.add('hidden')
+        // Show countdown timer
+        countdown.classList.add('hidden')
     }
 }
 
